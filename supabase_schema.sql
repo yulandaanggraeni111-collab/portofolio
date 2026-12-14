@@ -30,3 +30,8 @@ create policy "Allow anonymous insert"
 -- Hapus aturan baca publik bila sebelumnya pernah dibuat,
 -- agar isi kotak masuk hanya bisa dibaca lewat dashboard Supabase
 drop policy if exists "Allow public read" on public.portfolio_messages;
+
+-- Beri izin (grant) ke role anon supaya pengunjung bisa MENAMBAH pesan.
+-- Tanpa grant, PostgREST akan menolak dengan error 42501 "permission denied".
+grant insert on public.portfolio_messages to anon;
+grant usage, select on sequence public.portfolio_messages_id_seq to anon;
