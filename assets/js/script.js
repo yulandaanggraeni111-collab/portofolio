@@ -23,8 +23,8 @@
    Lalu jalankan file supabase_schema.sql di SQL Editor.
    ========================================================================== */
 const SUPABASE_CONFIG = {
-  url: "https://gexirwvmlpsobfxjshwj.supabase.co",
-  anonKey: "sb_publishable_HmzKaRWP-82MhACjrsx5Tw_rmcpkusB",
+  url: "https://akmmvqrkktnmuqetkofx.supabase.co",
+  anonKey: "sb_publishable_ihkOUGZKfHxUFJKo4PdpmA_MOD0Wdgw",
 };
 
 /* Nama tabel tujuan penyimpanan pesan */
