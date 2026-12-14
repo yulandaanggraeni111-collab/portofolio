@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FCE8EF" />
+
+  <!--
+    ============================================================================
+    PERSONAL PORTFOLIO — Yulanda Anggraeni
+    ============================================================================
+    CARA MENGEDIT DATA PRIBADI (semua placeholder ditandai dengan tanda [ ]):
+
+    1. Nama lengkap .......... cari teks "Yulanda Anggraeni"
+    2. Universitas ........... cari teks "ITB Ahmad Dahlan"
+    3. Semester / tahun ...... cari teks "Angkatan 2024"
+    4. Email ................. cari teks "yulandaanggraeni111@gmail.com"
+    5. Sosial media .......... cari teks "username" pada href Instagram/LinkedIn/GitHub
+    6. Foto profil ........... ganti file assets/images/profile.jpg
+    7. Screenshot proyek ..... ganti file assets/images/project-1.jpg ... project-5.jpg
+    8. Sertifikat ............ taruh gambar di assets/images/certificates/ lalu ubah src
+    9. CV .................... ganti file assets/documents/cv.pdf
+    10. Database Supabase .... isi URL & anon key pada assets/js/script.js
+    ============================================================================
+  -->
+
+  <!-- SEO Dasar -->
+  <title>Yulanda Anggraeni — Portfolio | Mahasiswa Sistem Informasi</title>
+  <meta name="description"
+    content="Portfolio pribadi Yulanda Anggraeni, mahasiswa Sistem Informasi yang berfokus pada pengembangan website, UI/UX design, dan pengolahan data." />
+  <meta name="author" content="Yulanda Anggraeni" />
+  <meta name="keywords"
+    content="portfolio, sistem informasi, web developer, ui ux design, data analysis, mahasiswa" />
+  <link rel="canonical" href="https://example.com/" />
+
+  <!-- Open Graph (tampilan saat dibagikan ke media sosial) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Yulanda Anggraeni — Portfolio" />
+  <meta property="og:description"
+    content="Mahasiswa Sistem Informasi yang tertarik pada teknologi, pengembangan website, UI/UX design, dan pengolahan data." />
+  <meta property="og:image" content="assets/images/profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon (memakai SVG inline agar tidak ada file gambar yang hilang) -->
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23F4BFD0'/%3E%3Ctext x='50' y='68' font-family='Poppins,Arial' font-size='54' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EY%3C/text%3E%3C/svg%3E" />
+
+  <!-- Typography: Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Ikon: Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Style utama -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Supabase JS Client (database untuk menyimpan pesan dari formulir kontak) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+
+  <!-- Terapkan tema lebih awal agar tidak "berkedip" saat halaman dimuat -->
+  <script>
+    (function () {
+      /* Penanda bahwa JavaScript aktif, dipakai untuk animasi reveal di CSS */
+      document.documentElement.classList.add("has-js");
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- Aksesibilitas: lompat langsung ke konten utama -->
+  <a class="skip-link" href="#home">Lewati ke konten utama</a>
+
+  <!-- ========================================================================
+       A. NAVBAR (sticky)
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Yulanda Anggraeni — beranda">
+        <span class="brand-mark">Y</span>
+        <span class="brand-text">Yulanda<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link is-active" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#experience">Experience</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ubah ke mode gelap"
+          aria-pressed="false" title="Ubah tema">
+          <i class="fa-solid fa-moon" id="theme-icon" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" class="icon-btn hamburger" id="menu-toggle" aria-label="Buka menu navigasi"
+          aria-expanded="false" aria-controls="mobile-menu">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu untuk tampilan mobile -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="mobile-menu-list">
+        <li><a href="#home" class="mobile-link">Home</a></li>
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#skills" class="mobile-link">Skills</a></li>
+        <li><a href="#projects" class="mobile-link">Projects</a></li>
+        <li><a href="#experience" class="mobile-link">Experience</a></li>
+        <li><a href="#contact" class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         B. HERO SECTION
+         ====================================================================== -->
+    <section class="hero" id="home">
+      <div class="hero-glow hero-glow--1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--2" aria-hidden="true"></div>
+      <span class="float-shape float-shape--1" aria-hidden="true"></span>
+      <span class="float-shape float-shape--2" aria-hidden="true"></span>
+
+      <div class="container hero-grid">
+        <!-- Kiri: perkenalan -->
+        <div class="hero-content" data-reveal>
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Hello, welcome to my portfolio
+          </p>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="text-gradient">Yulanda Anggraeni</span>
+          </h1>
+
+          <!-- Typing animation diisi lewat JavaScript (lihat script.js) -->
+          <p class="hero-subtitle">
+            <span class="typed"
+              data-words="Information Systems Student|Tech Enthusiast|Creative Thinker"
+              aria-label="Information Systems Student, Tech Enthusiast, Creative Thinker">Information Systems Student</span>
+            <span class="typed-cursor" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero-desc">
+            Saya adalah mahasiswa Sistem Informasi yang memiliki ketertarikan pada teknologi,
+            pengembangan website, UI/UX design, dan pengolahan data. Saya senang mempelajari hal baru,
+            mengeksplorasi ide kreatif, serta mengembangkan solusi digital yang bermanfaat.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn--primary">
+              <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+              Explore My Work
+            </a>
+            <a href="assets/documents/cv.pdf" class="btn btn--ghost" download>
+              <i class="fa-solid fa-download" aria-hidden="true"></i>
+              Download CV
+            </a>
+          </div>
+
+          <ul class="social-list" aria-label="Media sosial">
+            <li>
+              <a href="https://github.com/username" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub" title="GitHub">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/username" target="_blank" rel="noopener noreferrer"
+                aria-label="LinkedIn" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:yulanda.anggraeni@example.com" aria-label="Kirim email" title="Email">
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kanan: foto profil dengan frame dan dekorasi pink -->
+        <div class="hero-visual" data-reveal data-reveal-delay="150">
+          <div class="portrait-frame">
+            <div class="portrait-blob" aria-hidden="true"></div>
+            <!-- Ganti file assets/images/profile.jpg dengan foto Anda -->
+            <img src="assets/images/profile.jpg" width="760" height="1013"
+              alt="Ilustrasi foto profil Yulanda Anggraeni" class="portrait-img" fetchpriority="high" />
+          </div>
+
+          <div class="floating-card floating-card--top">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            <span>Sistem Informasi</span>
+          </div>
+          <div class="floating-card floating-card--bottom">
+            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+            <span>Tech &amp; Design</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Gulir ke bagian About">
+        <span class="scroll-cue-dot" aria-hidden="true"></span>
+        Scroll
+      </a>
+    </section>
+
+    <!-- ======================================================================
+         C. ABOUT ME
+         ====================================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Get to know me better</p>
+          <h2 class="section-title">About <span class="text-gradient">Me</span></h2>
+          <p class="section-desc">
+            Sedikit cerita tentang latar belakang, minat, dan tujuan yang sedang saya bangun.
+          </p>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-visual" data-reveal>
+            <div class="about-frame">
+              <img src="assets/images/profile.jpg" width="720" height="960"
+                alt="Foto pribadi Yulanda Anggraeni" loading="lazy" />
+            </div>
+            <div class="about-badge">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <div>
+                <strong>Mahasiswa Aktif</strong>
+                <span>Program Studi Sistem Informasi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-body" data-reveal data-reveal-delay="120">
+            <h3 class="about-name">Yulanda Anggraeni</h3>
+
+            <ul class="about-facts">
+              <li>
+                <span class="fact-label">Status</span>
+                <span class="fact-value">Mahasiswa Sistem Informasi</span>
+              </li>
+              <li>
+                <span class="fact-label">Universitas</span>
+                <span class="fact-value">Universitas Ahmad Dahlan Jakarta</span>
+              </li>
+              <li>
+                <span class="fact-label">Semester</span>
+                <span class="fact-value">Semester v</span>
+              </li>
+              <li>
+                <span class="fact-label">Fokus</span>
+                <span class="fact-value">Web Development &middot; UI/UX &middot; Data</span>
+              </li>
+            </ul>
+
+            <p>
+              Saya menikmati proses mengubah sebuah ide menjadi tampilan digital yang rapi dan mudah
+              digunakan. Ketertarikan saya berpusat pada pengembangan website, perancangan antarmuka,
+              serta pengolahan data menjadi informasi yang bermanfaat.
+            </p>
+            <p>
+              Saat ini saya terus melatih kemampuan teknis melalui perkuliahan, tugas proyek, dan
+              eksplorasi mandiri. Ke depan, saya ingin berkembang sebagai pengembang solusi digital
+              yang mampu menjembatani kebutuhan pengguna dengan teknologi.
+            </p>
+
+            <!-- Mini highlight cards -->
+            <div class="highlight-grid">
+              <article class="highlight-card">
+                <span class="highlight-icon"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i></span>
+                <h4>Creative &amp; Innovative</h4>
+                <p>Suka mencoba pendekatan baru untuk menghasilkan tampilan yang berkarakter.</p>
+              </article>
+              <article class="highlight-card">
+                <span class="highlight-icon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></span>
+                <h4>Problem Solver</h4>
+                <p>Terbiasa memecah masalah rumit menjadi langkah kecil yang bisa dikerjakan.</p>
+              </article>
+              <article class="highlight-card">
+                <span class="highlight-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+                <h4>Fast Learner</h4>
+                <p>Cepat beradaptasi dengan alat dan teknologi baru yang dibutuhkan.</p>
+              </article>
+              <article class="highlight-card">
+                <span class="highlight-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span>
+                <h4>Team Collaboration</h4>
+                <p>Nyaman bekerja dalam tim, berbagi tugas, dan berkomunikasi secara terbuka.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         D. MY SKILLS
+         ====================================================================== -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Technologies &amp; tools I work with</p>
+          <h2 class="section-title">My <span class="text-gradient">Skills</span></h2>
+          <p class="section-desc">
+            Kumpulan teknologi dan alat yang saya gunakan selama perkuliahan dan eksplorasi mandiri.
+          </p>
+        </header>
+
+        <!--
+          Catatan: indikator persentase sengaja tidak ditampilkan karena tingkat
+          kemampuan tiap skill belum diukur secara manual. Jika ingin menampilkan
+          progress bar, isi level Anda dulu lalu tambahkan elemennya di sini.
+        -->
+        <div class="skills-grid">
+          <article class="skill-card" data-reveal>
+            <div class="skill-card-head">
+              <span class="skill-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+              <h3>Programming &amp; Web</h3>
+              <p>Membangun struktur dan logika website.</p>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">HTML</li>
+              <li class="chip">CSS</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">PHP</li>
+              <li class="chip">MySQL</li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal data-reveal-delay="100">
+            <div class="skill-card-head">
+              <span class="skill-icon"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i></span>
+              <h3>UI/UX &amp; Design</h3>
+              <p>Merancang tampilan yang rapi dan nyaman dipakai.</p>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">Figma</li>
+              <li class="chip">Canva</li>
+              <li class="chip">UI Design</li>
+              <li class="chip">Wireframing</li>
+              <li class="chip">Prototyping</li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal data-reveal-delay="200">
+            <div class="skill-card-head">
+              <span class="skill-icon"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
+              <h3>Data &amp; Analytics</h3>
+              <p>Mengolah data menjadi informasi yang berguna.</p>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">Microsoft Excel</li>
+              <li class="chip">Python</li>
+              <li class="chip">Pandas</li>
+              <li class="chip">Data Visualization</li>
+              <li class="chip">Data Analysis</li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal data-reveal-delay="300">
+            <div class="skill-card-head">
+              <span class="skill-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
+              <h3>Tools &amp; Productivity</h3>
+              <p>Alat pendukung kerja harian dan kolaborasi.</p>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">Visual Studio Code</li>
+              <li class="chip">Git &amp; GitHub</li>
+              <li class="chip">XAMPP</li>
+              <li class="chip">Microsoft Office</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         E. MY PROJECTS
+         ====================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Some projects I've worked on</p>
+          <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
+          <p class="section-desc">
+            Sebagian masih berupa konsep dan latihan. Status setiap proyek ditulis apa adanya agar
+            tidak menyesatkan.
+          </p>
+        </header>
+
+        <!-- Filter kategori proyek -->
+        <div class="filter-bar" role="group" aria-label="Filter kategori proyek" data-reveal>
+          <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="web">Web Development</button>
+          <button type="button" class="filter-btn" data-filter="sistem">Sistem Informasi</button>
+          <button type="button" class="filter-btn" data-filter="uiux">UI/UX Design</button>
+          <button type="button" class="filter-btn" data-filter="data">Data Analysis</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Proyek 1 -->
+          <article class="project-card" data-category="web" data-reveal>
+            <div class="project-thumb">
+              <img src="assets/images/project-1.jpg" alt="Pratinjau Website Portfolio Personal" loading="lazy" />
+              <span class="project-status">Sedang dikembangkan</span>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">Web Development</span>
+              <h3>Personal Portfolio Website</h3>
+              <p>Website portofolio pribadi yang dibangun dari nol sebagai media perkenalan sekaligus latihan implementasi HTML, CSS, dan JavaScript.</p>
+              <ul class="tech-list">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Supabase</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn--sm btn--primary js-project-detail">View Details</button>
+                <a href="#contact" class="btn btn--sm btn--ghost">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                </a>
+              </div>
+            </div>
+
+            <!-- Isi modal detail proyek 1 -->
+            <div class="project-detail" hidden>
+              <p class="detail-status"><strong>Status:</strong> Sedang dikembangkan (versi 1)</p>
+              <p>
+                Proyek ini adalah website portofolio yang Anda lihat sekarang. Dibangun tanpa framework
+                agar fondasi HTML, CSS, dan JavaScript lebih terasa, mulai dari layout responsif,
+                mode gelap, animasi saat halaman digulir, sampai penyimpanan pesan ke database.
+              </p>
+              <h4>Yang saya kerjakan</h4>
+              <ul>
+                <li>Menyusun struktur semantik dan navigasi satu halaman dengan smooth scrolling.</li>
+                <li>Membuat sistem warna berbasis CSS variables untuk mode terang dan gelap.</li>
+                <li>Menambahkan interaksi: filter proyek, modal detail, dan validasi formulir.</li>
+                <li>Menghubungkan formulir kontak ke database Supabase.</li>
+              </ul>
+              <h4>Teknologi</h4>
+              <p>HTML5, CSS3, JavaScript (Vanilla), Supabase, Google Fonts, Font Awesome.</p>
+            </div>
+          </article>
+
+          <!-- Proyek 2 -->
+          <article class="project-card" data-category="web" data-reveal data-reveal-delay="80">
+            <div class="project-thumb">
+              <img src="assets/images/project-2.jpg" alt="Pratinjau rancangan antarmuka E-Commerce" loading="lazy" />
+              <span class="project-status">Konsep</span>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">Web Development</span>
+              <h3>E-Commerce Website</h3>
+              <p>Rancangan toko online sederhana: katalog produk, halaman detail, keranjang, dan alur checkout yang sedang saya pelajari.</p>
+              <ul class="tech-list">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>PHP</li>
+                <li>MySQL</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn--sm btn--primary js-project-detail">View Details</button>
+                <button type="button" class="btn btn--sm btn--ghost" disabled>
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> Belum tersedia
+                </button>
+              </div>
+            </div>
+
+            <div class="project-detail" hidden>
+              <p class="detail-status"><strong>Status:</strong> Konsep / rencana pengembangan</p>
+              <p>
+                Ide ini muncul dari tugas kuliah tentang sistem penjualan. Saat ini masih dalam tahap
+                perancangan alur dan tampilan, belum ada implementasi yang selesai dikerjakan.
+              </p>
+              <h4>Rencana fitur</h4>
+              <ul>
+                <li>Daftar produk dengan kategori dan pencarian.</li>
+                <li>Halaman detail produk beserta foto dan stok.</li>
+                <li>Keranjang sederhana dan ringkasan pesanan.</li>
+                <li>Halaman admin untuk mengelola produk.</li>
+              </ul>
+              <h4>Teknologi yang akan dipakai</h4>
+              <p>HTML5, CSS3, JavaScript, PHP, MySQL.</p>
+            </div>
+          </article>
+
+          <!-- Proyek 3 -->
+          <article class="project-card" data-category="sistem" data-reveal data-reveal-delay="160">
+            <div class="project-thumb">
+              <img src="assets/images/project-3.jpg" alt="Pratinjau rancangan dashboard admin sistem informasi" loading="lazy" />
+              <span class="project-status">Konsep</span>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">Sistem Informasi</span>
+              <h3>Dashboard Sistem Informasi Berbasis Web</h3>
+              <p>Rancangan dashboard admin untuk mengelola data pengguna dan laporan, lengkap dengan ringkasan statistik.</p>
+              <ul class="tech-list">
+                <li>PHP</li>
+                <li>MySQL</li>
+                <li>CSS3</li>
+                <li>Chart</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn--sm btn--primary js-project-detail">View Details</button>
+                <button type="button" class="btn btn--sm btn--ghost" disabled>
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> Belum tersedia
+                </button>
+              </div>
+            </div>
+
+            <div class="project-detail" hidden>
+              <p class="detail-status"><strong>Status:</strong> Konsep / latihan perancangan</p>
+              <p>
+                Latihan merancang antarmuka sistem informasi: bagaimana data ditampilkan, bagaimana
+                pengguna berpindah antar menu, dan bagaimana laporan disajikan agar cepat dibaca.
+              </p>
+              <h4>Rencana fitur</h4>
+              <ul>
+                <li>Login admin dan pembatasan hak akses.</li>
+                <li>Tabel data dengan pencarian, urutan, dan paging.</li>
+                <li>Ringkasan statistik dalam bentuk kartu dan grafik.</li>
+                <li>Ekspor laporan sederhana.</li>
+              </ul>
+              <h4>Teknologi yang akan dipakai</h4>
+              <p>PHP, MySQL, HTML5, CSS3, JavaScript.</p>
+            </div>
+          </article>
+
+          <!-- Proyek 4 -->
+          <article class="project-card" data-category="uiux" data-reveal data-reveal-delay="240">
+            <div class="project-thumb">
+              <img src="assets/images/project-4.jpg" alt="Pratinjau rancangan UI/UX aplikasi mobile" loading="lazy" />
+              <span class="project-status">Eksplorasi desain</span>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">UI/UX Design</span>
+              <h3>UI/UX Mobile App Design</h3>
+              <p>Eksplorasi desain aplikasi mobile dari wireframe hingga prototipe, dengan fokus pada keterbacaan dan alur yang sederhana.</p>
+              <ul class="tech-list">
+                <li>Figma</li>
+                <li>Wireframing</li>
+                <li>Prototyping</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn--sm btn--primary js-project-detail">View Details</button>
+                <button type="button" class="btn btn--sm btn--ghost" disabled>
+                  <i class="fa-solid fa-link" aria-hidden="true"></i> Belum tersedia
+                </button>
+              </div>
+            </div>
+
+            <div class="project-detail" hidden>
+              <p class="detail-status"><strong>Status:</strong> Eksplorasi desain (latihan)</p>
+              <p>
+                Latihan merancang antarmuka aplikasi mobile: menentukan hierarki informasi, memilih
+                komponen, dan menyusun prototipe alur utama dari halaman masuk sampai halaman profil.
+              </p>
+              <h4>Yang dikerjakan</h4>
+              <ul>
+                <li>Menyusun user flow sederhana untuk kebutuhan utama aplikasi.</li>
+                <li>Membuat wireframe low-fidelity lalu dilanjutkan ke tampilan visual.</li>
+                <li>Membuat prototipe interaktif untuk menguji alur navigasi.</li>
+              </ul>
+              <h4>Teknologi</h4>
+              <p>Figma, Canva.</p>
+            </div>
+          </article>
+
+          <!-- Proyek 5 -->
+          <article class="project-card" data-category="data" data-reveal data-reveal-delay="320">
+            <div class="project-thumb">
+              <img src="assets/images/project-5.jpg" alt="Pratinjau analisis data dengan spreadsheet dan grafik" loading="lazy" />
+              <span class="project-status">Latihan</span>
+            </div>
+            <div class="project-body">
+              <span class="project-cat">Data Analysis</span>
+              <h3>Data Analysis Project</h3>
+              <p>Latihan membersihkan data, menghitung ringkasan statistik, lalu menyajikannya dalam grafik yang mudah dipahami.</p>
+              <ul class="tech-list">
+                <li>Python</li>
+                <li>Pandas</li>
+                <li>Excel</li>
+                <li>Data Visualization</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn--sm btn--primary js-project-detail">View Details</button>
+                <button type="button" class="btn btn--sm btn--ghost" disabled>
+                  <i class="fa-brands fa-github" aria-hidden="true"></i> Belum tersedia
+                </button>
+              </div>
+            </div>
+
+            <div class="project-detail" hidden>
+              <p class="detail-status"><strong>Status:</strong> Latihan pengolahan data</p>
+              <p>
+                Latihan mengolah data mentah menjadi ringkasan yang bisa dibaca orang lain: memeriksa
+                data kosong, merapikan format, menghitung statistik dasar, lalu membuat visualisasi.
+              </p>
+              <h4>Yang dipelajari</h4>
+              <ul>
+                <li>Pembersihan data dan penanganan nilai kosong.</li>
+                <li>Pengelompokan dan peringkasan data.</li>
+                <li>Membuat grafik batang dan garis untuk menyampaikan temuan.</li>
+              </ul>
+              <h4>Alat</h4>
+              <p>Python, Pandas, Microsoft Excel.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="projects-empty" id="projects-empty" hidden>
+          Belum ada proyek pada kategori ini.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         F. EXPERIENCE & EDUCATION (timeline)
+         ====================================================================== -->
+    <section class="section section--alt" id="experience">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Education &amp; experience</p>
+          <h2 class="section-title">My <span class="text-gradient">Journey</span></h2>
+          <p class="section-desc">
+            Perjalanan belajar saya sejauh ini.
+          </p>
+        </header>
+
+        <div class="timeline">
+          <!-- Pendidikan -->
+          <div class="timeline-item" data-reveal>
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <span class="timeline-tag timeline-tag--edu">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education
+              </span>
+              <h3>S1 Sistem Informasi</h3>
+              <p class="timeline-meta">Universitas Ahmad Dahlan Jakarta &middot; 2024 — Sekarang</p>
+              <p>
+                Mempelajari dasar sistem informasi, pemrograman, basis data, analisis dan perancangan
+                sistem, serta interaksi manusia dan komputer. Dari sini saya mulai memahami bagaimana
+                teknologi dipakai untuk menyelesaikan kebutuhan nyata.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item" data-reveal data-reveal-delay="80">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <span class="timeline-tag">
+                <i class="fa-solid fa-users" aria-hidden="true"></i> Organisasi
+              </span>
+              <h3>Anggota Departemen P3SI</h3>
+              <p class="timeline-meta">Ikatan Mahasiswa Sistem Informasi (IMSISFO) &middot; 2026-2027</p>
+              <p> Saya berperan sebagai anggota departemen P3SI, mengelola data anggota dan mengorganisasasi kegiatan yang berhubungan dengan sistem informasi.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item" data-reveal data-reveal-delay="160">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <span class="timeline-tag">
+                <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Kepanitiaan
+              </span>
+              <h3>Panitia EKSIS</h3>
+              <p class="timeline-meta">Eksploring Key Skill in Information System &middot; 2026</p>
+              <p> Saya berperan sebagai panitia EKSIS, mengolah data dan marketing.</p>
+            </div>
+          </div>
+
+          
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         G. CERTIFICATES & ACHIEVEMENTS
+         ====================================================================== -->
+    <section class="section" id="certificates">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Certificates &amp; achievements</p>
+          <h2 class="section-title">Certificates &amp; <span class="text-gradient">Achievements</span></h2>
+          <p class="section-desc">
+            Sertifikat yang sudah saya kumpulkan. Kartu bertanda [ ] menunggu diisi.
+          </p>
+        </header>
+
+        <div class="cert-grid">
+          <!--
+            Cara menambahkan sertifikat:
+            1. Simpan gambar di assets/images/certificates/ (misalnya web-dev-dasar.jpg)
+            2. Ganti src dan data-image di bawah menjadi nama file tersebut
+            3. Ubah judul, penyelenggara, dan tahunnya
+          -->
+          <article class="cert-card js-cert" data-reveal
+            data-image="assets/images/certificates/YULA.png"
+            data-title="Data Science"
+            data-issuer="EnigmaCAMP"
+            data-year="2025">
+            <div class="cert-thumb">
+              <img src="assets/images/certificates/YULA.png"
+                alt="Pratinjau sertifikat: Data Science" loading="lazy" />
+            </div>
+            <div class="cert-body">
+              <h3>Data Science</h3>
+              <p class="cert-meta"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> IMSISFO</p>
+              <p class="cert-meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2025</p>
+              <button type="button" class="btn btn--sm btn--ghost js-cert-btn">View Certificate</button>
+            </div>
+          </article>
+
+          <article class="cert-card js-cert" data-reveal data-reveal-delay="100"
+            data-image="assets/images/certificates/Yulanda Anggraeni.PNG"
+            data-title="Machine Learning"
+            data-issuer="IMSISFO"
+            data-year="2025">
+            <div class="cert-thumb">
+              <img src="assets/images/certificates/Yulanda Anggraeni.PNG"
+                alt="Pratinjau sertifikat: Machine Learning" loading="lazy" />
+            </div>
+            <div class="cert-body">
+              <h3>Machine Learning</h3>
+              <p class="cert-meta"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> IMSISFO</p>
+              <p class="cert-meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2025</p>
+              <button type="button" class="btn btn--sm btn--ghost js-cert-btn">View Certificate</button>
+            </div>
+          </article>
+
+          <article class="cert-card js-cert" data-reveal data-reveal-delay="200"
+            data-image="assets/images/certificates/Anggraeni.png"
+            data-title="Carier in the Age OF AI"
+            data-issuer="IMSISFO"
+            data-year="2025">
+            <div class="cert-thumb">
+              <img src="assets/images/certificates/Anggraeni.png"
+                alt="Pratinjau sertifikat: Carier in the Age OF AI " loading="lazy" />
+            </div>
+            <div class="cert-body">
+              <h3>Carier in the Age OF AI</h3>
+              <p class="cert-meta"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> IMSISFO</p>
+              <p class="cert-meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2025 </p>
+              <button type="button" class="btn btn--sm btn--ghost js-cert-btn">View Certificate</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         H. CONTACT ME
+         ====================================================================== -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Let's work together</p>
+          <h2 class="section-title">Contact <span class="text-gradient">Me</span></h2>
+          <p class="section-desc">
+            Have a project in mind or just want to say hello? Feel free to contact me.
+          </p>
+        </header>
+
+        <div class="contact-grid">
+          <!-- Kolom kiri: informasi kontak -->
+          <div class="contact-info" data-reveal>
+            <h3>Mari Terhubung</h3>
+            <p>
+              Saya terbuka untuk diskusi seputar tugas kuliah, proyek kolaborasi, atau sekadar
+              bertukar pikiran soal teknologi dan desain.
+            </p>
+
+            <ul class="contact-list">
+              <li class="contact-item">
+                <span class="contact-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+                <div>
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:yulanda.anggraeni@example.com"> yulandaanggraeni111@gmail.com</a>
+                </div>
+              </li>
+              <li class="contact-item">
+                <span class="contact-icon"><i class="fa-brands fa-instagram" aria-hidden="true"></i></span>
+                <div>
+                  <span class="contact-label">Instagram</span>
+                  <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer">yulandaanggraeni</a>
+                </div>
+              </li>
+              
+              <li class="contact-item">
+                <span class="contact-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+                <div>
+                  <span class="contact-label">GitHub</span>
+                  <a href="https://github.com/yulandaanggraeni111-collab" target="_blank" rel="noopener noreferrer">yulandaanggraeni111-collab</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Kolom kanan: formulir kontak -->
+          <div class="contact-form-wrap" data-reveal data-reveal-delay="120">
+            <div class="alert" id="contact-alert" role="status" aria-live="polite" hidden>
+              <i class="fa-solid fa-circle-info alert-icon" id="alert-icon" aria-hidden="true"></i>
+              <p id="alert-text"></p>
+              <button type="button" class="alert-close" id="alert-close" aria-label="Tutup pesan">&times;</button>
+            </div>
+
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" name="full_name" placeholder="Nama lengkap Anda"
+                  autocomplete="name" maxlength="80" required />
+                <small class="form-error" id="error-full-name" aria-live="polite"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="nama@email.com"
+                  autocomplete="email" maxlength="120" required />
+                <small class="form-error" id="error-email" aria-live="polite"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="Topik pesan Anda"
+                  maxlength="120" required />
+                <small class="form-error" id="error-subject" aria-live="polite"></small>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="message">Message</label>
+                  <span class="char-count" id="char-count">0 / 500</span>
+                </div>
+                <textarea id="message" name="message" rows="5" placeholder="Tuliskan pesan Anda di sini..."
+                  maxlength="500" required></textarea>
+                <small class="form-error" id="error-message" aria-live="polite"></small>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--block" id="submit-btn">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                <span id="submit-text">Send Message</span>
+              </button>
+
+              <p class="form-note">
+                Pesan disimpan ke database Supabase. Notifikasi berhasil hanya muncul setelah data
+                benar-benar tersimpan.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       I. FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-mark">Y</span>
+          <span class="brand-text">Yulanda<span class="brand-dot">.</span></span>
+        </a>
+        <p>
+          Mahasiswa Sistem Informasi yang tertarik pada pengembangan website, UI/UX design, dan
+          pengolahan data.
+        </p>
+        <ul class="social-list social-list--footer" aria-label="Media sosial">
+          <li>
+            <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/username" target="_blank" rel="noopener noreferrer"
+              aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:yulanda.anggraeni@example.com" aria-label="Email">
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <h3>Navigasi</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-contact">
+        <h3>Kontak</h3>
+        <ul>
+          <li><a href="mailto:yulanda.anggraeni@example.com">yulandaanggraeni111@gmail.com</a></li>
+          <li><a href="assets/documents/cv.pdf" download>Unduh CV (PDF)</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Designed &amp; Developed with <i class="fa-solid fa-heart" aria-hidden="true"></i> by Yulanda Anggraeni</p>
+      <p>&copy; <span id="year">2026</span> Yulanda Anggraeni. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Tombol kembali ke atas -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- ========================================================================
+       MODAL: Detail Proyek
+       ======================================================================== -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="document">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup detail proyek">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <span class="project-cat" id="project-modal-cat"></span>
+      <h3 id="project-modal-title"></h3>
+      <div class="modal-content" id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: Pratinjau Sertifikat
+       ======================================================================== -->
+  <div class="modal modal--wide" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="document">
+      <button type="button" class="modal-close" data-close-modal aria-label="Tutup pratinjau sertifikat">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <h3 id="cert-modal-title"></h3>
+      <p class="cert-meta" id="cert-modal-meta"></p>
+      <figure class="modal-figure">
+        <img id="cert-modal-img" src="" alt="" />
+      </figure>
+    </div>
+  </div>
+
+  <script src="assets/js/script.js" defer></script>
+</body>
+</html>
